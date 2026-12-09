@@ -1,49 +1,40 @@
-"""
-Lab 12: USI Campus Connector -- starter + verification (single file).
-
-Complete build_graph, has_path, and bfs_shortest_path below. Do not
-modify anything below the "VERIFICATION SUITE" line.
-
-Run: python run_campus.py
-"""
+# Lab 12: USI Campus Connector - starter + verification (single file).
+#
+# Complete build_graph, has_path, and bfs_shortest_path below. Do not
+# modify anything below the "TESTS" line.
+#
+# Run: python run_campus.py
 
 import base64
 import hashlib
 import sys
 from collections import deque
-from typing import Dict, List, Optional, Set
 
 ASSIGNMENT_ID = "LAB12"
 
 
-def build_graph(connector_groups: Dict[str, List[str]]) -> Dict[str, List[str]]:
-    """
-    Turn {connector group: [building list]} into an adjacency list: every pair of
-    buildings in the same connector group is connected by an edge (undirected).
-    """
+def build_graph(connector_groups):
+    # Turn {connector group: [building list]} into an adjacency list: every pair of
+    # buildings in the same connector group is connected by an edge (undirected).
     # TODO
     raise NotImplementedError
 
 
-def has_path(graph: Dict[str, List[str]], start: str, target: str, visited: Optional[Set[str]] = None) -> bool:
-    """
-    Recursive DFS sanity-check: True if `start` and `target` are
-    connected at all (not necessarily the shortest way).
-    Must handle start == target, and a fully exhausted search.
-    """
+def has_path(graph, start, target, visited=None):
+    # Recursive DFS sanity-check: True if `start` and `target` are
+    # connected at all (not necessarily the shortest way).
+    # Must handle start == target, and a fully exhausted search.
     # TODO
     raise NotImplementedError
 
 
-def bfs_shortest_path(graph: Dict[str, List[str]], start: str, target: str) -> Optional[List[str]]:
-    """
-    Iterative (BFS is naturally level-by-level -- explain in a comment
-    why recursion isn't the natural fit here). Use collections.deque.
-    Return the ordered list of buildings forming the shortest chain from
-    `start` to `target`, or None if no path exists.
-    """
+def bfs_shortest_path(graph, start, target):
+    # Iterative (BFS is naturally level-by-level - explain in a comment
+    # why recursion isn't the natural fit here). Use collections.deque.
+    # Return the ordered list of buildings forming the shortest chain from
+    # `start` to `target`, or None if no path exists.
     # BFS processes nodes queue-first, level by level, rather than
-    # diving depth-first along one branch -- that's an inherently
+    # diving depth-first along one branch - that's an inherently
     # iterative "expand the frontier" process, not a "solve a smaller
     # version of the same problem" one, so a loop over an explicit
     # queue is the natural fit here rather than recursion.
@@ -51,26 +42,27 @@ def bfs_shortest_path(graph: Dict[str, List[str]], start: str, target: str) -> O
     raise NotImplementedError
 
 
-# ============================== VERIFICATION SUITE ==============================
-# Do not edit below this line.
+# ---------------------------------------------------------------
+# TESTS - don't change anything below this line
+# ---------------------------------------------------------------
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -81,15 +73,15 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     # From Part A, Question 2
     connector_groups = {

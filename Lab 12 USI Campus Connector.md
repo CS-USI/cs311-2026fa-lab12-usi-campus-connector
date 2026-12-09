@@ -14,13 +14,13 @@ Build a **USI campus connector** that finds the **fewest links** from **Rice Lib
 
 **Instructions:** Answer Questions 1–4 in a separate PDF or Markdown document, using matching numbers and our A–F class methods.
 
-1. **Proof by Induction — BFS Layering:**
+1. **Proof by Induction - BFS Layering:**
 
 Prove by induction on layer d that BFS visits every vertex at graph-distance d before any at distance d + 1. State the **base case** (d = 0), assumption and step, and justify **FIFO layer order**. Review slides 23 and 30.
 
 **The Brutality Clause:** Missing the explicit base case earns **0 on Question 1**, regardless of the inductive step.
 
-2. **Visual Tracing — A Campus Route:**
+2. **Visual Tracing - A Campus Route:**
 
 Use labels **A = Rice Library, B = University Center, C = Liberal Arts Center, D = Science Center, E = Orr Center**. The groups are **Link 1: [****A,B****], Link 2: [****B,D****], Link 3: [****D,E****], Link 4: [****A,C****]**. Use full building names in code.
 
@@ -28,7 +28,7 @@ Use labels **A = Rice Library, B = University Center, C = Liberal Arts Center, D
 
 • Report the minimum number of links. Review slides 11–21 and 28–29.
 
-3. **DFS Discovery and Finish Times — One New Connection:**
+3. **DFS Discovery and Finish Times - One New Connection:**
 
 Add the **C–D** link. The edges are now A-B, A-C, B-D, C-D, D-E.
 
@@ -36,7 +36,7 @@ Add the **C–D** link. The edges are now A-B, A-C, B-D, C-D, D-E.
 
 • Explain cycle detection using your trace, timestamps or edge classification; distinguish a parent edge from cycle evidence. Review slides 39–53.
 
-4. **PDC Reasoning — Two Workers and One Building:**
+4. **PDC Reasoning - Two Workers and One Building:**
 
 Two workers in the **same BFS frontier** check the **same unseen building** before either records discovery. Trace the interleaving and explain the duplicate queue entry or conflicting parent/distance update. Identify **atomic check-and-record operations**, then explain separately why they do not guarantee **BFS layer order**. No threaded code is required. See slides 64–65.
 
@@ -54,7 +54,7 @@ Two workers in the **same BFS frontier** check the **same unseen building** befo
 
 4. **Base Case Required:** The recursive helper must terminate correctly for a target match and an exhausted search. A recursive method with no base case receives **0** under the existing base-case policy.
 
-5. **Verification:** Run python run_campus.py after completing each phase; a later TODO may stop an intermediate run. Once all **13 supplied checks** pass, enter your own USI username to generate the **Success Token**. The suite checks group expansion, reachability, same-start/disconnected cases and a shortcut. The token does not replace review of recursion, the BFS comment or written reasoning.
+5. **Verification:** Run python run_campus.py after completing each phase; a later TODO may stop an intermediate run. Once all **13 included checks** pass, enter your own USI username to generate the **Success Token**. The suite checks group expansion, reachability, same-start/disconnected cases and a shortcut. The token does not replace review of recursion, the BFS comment or written reasoning.
 
 ### Submission
 
