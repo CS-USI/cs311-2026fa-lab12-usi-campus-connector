@@ -4,7 +4,7 @@ Read **Lab 12 USI Campus Connector.pdf** or its Markdown copy. Both parts are 50
 
 ## Start
 
-Starter repository: https://github.com/cwillpinto/cs311-lab12-usi-campus-connector
+Starter repository: https://github.com/CS-USI/cs311-2026fa-lab12-usi-campus-connector
 
 1. Select **Use this template → Create a new repository** and choose your own GitHub account. Clone your new repository, then open its folder in VS Code.
 2. Check `python --version` (3.11+). Only the standard library is required. Run `python run_campus.py`. The untouched starter stops at its intended `NotImplementedError` TODO.
@@ -20,7 +20,7 @@ Push completed work to your own repository. Check `git remote -v` before pushing
 If you prefer a direct clone, first create an empty repository under your account, then:
 
 ```sh
-git clone https://github.com/cwillpinto/cs311-lab12-usi-campus-connector.git
+git clone https://github.com/CS-USI/cs311-2026fa-lab12-usi-campus-connector.git
 cd cs311-lab12-usi-campus-connector
 git remote rename origin upstream
 git remote add origin <student-owned-repository-url>
